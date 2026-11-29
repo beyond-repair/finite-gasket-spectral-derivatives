@@ -1,0 +1,6 @@
+NAME=walk55_ckpt
+DIR=/workspace/finite-gasket-spectral-derivatives
+CMD='OMP_NUM_THREADS=6 scripts/residue_orbits_ckpt 55 --ckpt /workspace/scratch-res/walk55.ckpt --resume'
+LOG=/workspace/scratch-res/walk55_ckpt.log
+MATCH='residue_orbits_ckpt 55'
+MIN_AVAIL_MB=200

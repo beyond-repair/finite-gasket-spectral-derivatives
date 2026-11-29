@@ -1817,3 +1817,37 @@ This extends the previous range 3 ≤ n ≤ 54 by one level. For n = 56 the open
 #### Not a consequence
 
 This subsection does not select W, does not state a continuum limit, a force, a stress, or a momentum, and does not claim that the computation is new.
+
+### Residue condition: exact check to k = 54 (2026-11-29)
+
+Dated 2026-11-29 (America/New_York), ~6:55pm EST / locked-kernel routine. This subsection adds one length to the exact finite check. It proves no new infinite family.
+
+#### Assumptions
+
+- Everything in "Residue condition: Frobenius orbit reduction and exact check to k = 45" and the exact checks to k = 46–53: chains z_0 = 1, z_i² + z_i = z_{i−1}, S_k = Σ_{i=1}^k 1/z_i, the orbit lemma, and the fact that every chain of length k ≤ 63 lies in GF(2^64).
+- The two-adic reduction theorem: a coincidental hit at level n ≥ 3 needs some k with 1 ≤ k ≤ n − 2, n − k even, and a chain with S_k = 0.
+- Software assumption (not a theorem): the checkpointed program `scripts/residue_orbits_ckpt.c` (committed in e583638) walks the same Frobenius-reduced tree as `scripts/residue_orbits_gf2_64.c` and reports the same counts, and its checkpoint/resume path loses or duplicates no unit. Evidence: the recorded test `scripts/test_residue_ckpt.sh`, the KMAX = 44 control, the KMAX = 51, 52 and 53 runs, and, in this run, lines k = 1..53 of the KMAX = 54 log byte-identical to `walk53_ckpt.log`.
+- No literature was opened this run, and no novelty is claimed. S_W is not an input. No value of W is selected.
+
+#### Exact finite verification (1 ≤ k ≤ 54)
+
+`scripts/residue_orbits_ckpt 54 --ckpt /workspace/scratch-res/walk54.ckpt --resume` with OMP_NUM_THREADS = 6 (65,536 units of 8 depth-24 nodes) started fresh at 2026-11-12 17:59:37 EST. It was killed by box restarts and resumed by `ensure_jobs.sh` four times: at 2026-11-15 07:52:08 EST, 2026-11-22 05:57:20 EST, 2026-11-26 06:52:33 EST, and 2026-11-29 05:51:08 EST (each time from its checkpoint; the last resume began the final segment). It finished at 2026-11-29 17:53:36 EST with EXIT:0 (27,445.2 s in the last resumed segment). This result therefore relies on the checkpoint/resume path. The binary that ran has sha256 3cb716ae…ace9 (the same as the rebuild recorded for k = 52 and k = 53). It printed `ok` with zeros = 0 at every depth 1 ≤ k ≤ 54 (54 `ok` lines), with reduced_chains × orbit_size = 2^k and chains_covered = 2^k at each depth (checked line by line by a script, zero mismatches); at k = 54 that is `reduced_chains=281474976710656` (= 2^48), orbit size 64, covering all 2^54 chains. Scratch log `/workspace/scratch-res/walk54_ckpt.log` (not vendored, prior practice).
+
+- No independent second walk at k = 54 (original binary, uninterrupted run, or sampled) was run.
+
+#### Corollary (theorem plus finite exact computation)
+
+S_k ≠ 0 for every chain when 1 ≤ k ≤ 54, and (by the recorded theorems) whenever k − 2^⌊log2 k⌋ ≤ 11, plus the isolated lengths already recorded (77, 141, 269, 525, 1037, 2060 and the survivor exclusions). The smallest open length is now k = 55 = 32 + 23 (excess 23). A coincidental hit at level n needs an open k ≤ n − 2 with n − k even. For n = 56 that would be an even k ≤ 54, and none is open, so a hit needs n ≥ 57. Hence for 3 ≤ n ≤ 56 there are no coincidental hits, and
+    h_n = 1 − μ_exc(n) − 5 · 2^n/(3^{n+1} + 3)   exactly.
+This extends the previous range 3 ≤ n ≤ 55 by one level. For n = 57 the open odd length k = 55 is not excluded, so the range stops at 56.
+
+#### Still open
+
+- Residue conjecture for k ≥ 55 with k − 2^⌊log2 k⌋ ≥ 12 (apart from the isolated lengths recorded). Next open lengths: 55, …, 63 (excess 23–31). Excess ≤ 12 waits on k = 4108 (not started, one lift at a time); excess ≤ 13 waits on k = 2061 (checkpointed lift running, top 1087/16384 at this write-up) and k = 8205 (not started). Excess ≤ 12 and ≤ 13 are **not** claimed.
+- Exact h_n for n ≥ 57.
+- deg R = 2^m − 2: exact for 2 ≤ m ≤ 13, conjecture for m ≥ 14.
+- A checkpointed KMAX = 55 walk (about twice this run's work; engineering estimate only) was started this run; nothing is claimed about S_55.
+
+#### Not a consequence
+
+This subsection does not select W, does not state a continuum limit, a force, a stress, or a momentum, and does not claim that the computation is new.

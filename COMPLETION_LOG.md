@@ -1,5 +1,17 @@
 # Completion log — finite-gasket-spectral-derivatives
 
+## Progress this run (2026-11-29 ~6:55pm EST / locked-kernel routine: reduced walk k = 54)
+
+Dated 2026-11-29 (America/New_York).
+
+- Record current before this run: head 8427d4f (pushed); S_k ≠ 0 for 1 ≤ k ≤ 53 and isolated lengths 77, 141, 269, 525, 1037, 2060; exact h_n for 3 ≤ n ≤ 55; smallest open length 54.
+- **Assumptions**: locked K = ω²I − WL (ω = 1, λ_max = 6, K > 0 iff W < 1/6); orbit lemma; two-adic reduction theorem; software assumption that `residue_orbits_ckpt` walks the same tree as `residue_orbits_gf2_64` and that its checkpoint/resume loses no unit (lines k ≤ 53 of this run byte-identical to walk53_ckpt.log). No continuum, force, stress, momentum, or selected W.
+- **Exact finite computation**: checkpointed reduced walk KMAX = 54 EXIT:0 at 17:53:36 EST (started 2026-11-12 17:59:37 EST; resumed four times from checkpoint after box restarts, on 2026-11-15 07:52:08, 2026-11-22 05:57:20, 2026-11-26 06:52:33, and 2026-11-29 05:51:08 EST): zeros = 0 at every k ≤ 54, 2^48 reduced chains at k = 54 covering all 2^54 chains; counts checked line by line (54 lines, zero mismatches); binary sha256 3cb716ae…ace9. Hence S_k ≠ 0 for 1 ≤ k ≤ 54. No independent second walk.
+- **Corollary**: smallest open length 55 = 32 + 23; exact h_n = 1 − μ_exc(n) − 5·2^n/(3^{n+1}+3) for 3 ≤ n ≤ 56 (was ≤ 55).
+- Jobs: `ensure_jobs.sh` reports walk54_ckpt finished (EXIT:0); lift_k2061_ckpt alive (top 1087/16384), no result. MemAvailable ~8.9 GB. k = 4108 and 8205 stay held (one lift at a time). Checkpointed walk KMAX = 55 started (engineering only, job spec `scripts/jobs/walk55_ckpt.job`, log `/workspace/scratch-res/walk55_ckpt.log`); nothing is claimed about S_55 until it exits 0.
+- Still open: residue conjecture for k ≥ 55 with excess ≥ 12 (apart from isolated lengths); excess ≤ 12 (k = 4108); excess ≤ 13 (k = 2061, 8205, and 4108 via excess 12); exact h_n for n ≥ 57; deg R for m ≥ 14.
+- README "Residue condition: exact check to k = 54 (2026-11-29)"; CLAIM_STATUS row added (k ≤ 53 row marked superseded). No literature opened; no novelty claimed.
+
 ## Progress this run (2026-11-12 ~6:00pm EST / locked-kernel routine: reduced walk k = 53)
 
 Dated 2026-11-12 (America/New_York).
